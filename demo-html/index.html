@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Chicago — пицца с доставкой в Махачкале</title>
+<style>
+  :root{
+    --bg:#120a07; --bg2:#1c100b; --card:#241410; --line:#3a221a;
+    --red:#e2452f; --red-d:#b8351f; --gold:#e8b54a; --cream:#f6ede2;
+    --muted:#c9a99a; --green:#27ae60;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.55}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(18,10,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo .em{font-size:24px}
+  .logo b{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;font-size:15px}
+  .nav-links a{color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .phone{color:var(--gold);font-weight:700;font-size:15px}
+  .cart-btn{position:relative;background:var(--red);color:#fff;border:none;border-radius:30px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px}
+  .cart-count{background:var(--gold);color:#3a1a0a;border-radius:20px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 5px}
+
+  /* hero */
+  .hero{background:linear-gradient(rgba(18,10,7,.62),rgba(18,10,7,.86)),radial-gradient(circle at 70% 30%,#3a1c10,#120a07);padding:72px 0 64px;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(232,181,74,.14);color:var(--gold);border:1px solid rgba(232,181,74,.35);border-radius:30px;padding:6px 16px;font-size:13px;font-weight:600;margin-bottom:22px}
+  .hero h1{font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-.5px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:var(--muted);font-size:18px;margin:18px auto 30px;max-width:560px}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{border:none;border-radius:32px;padding:15px 30px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-d)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{display:flex;gap:34px;justify-content:center;margin-top:42px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;color:var(--gold);font-weight:800}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* section */
+  section{padding:58px 0}
+  .sec-head{text-align:center;margin-bottom:38px}
+  .sec-head h2{font-size:34px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted);margin-top:8px;font-size:16px}
+
+  /* cats */
+  .cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+  .cat{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:9px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+  .cat.active,.cat:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+  /* menu grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+  .item:hover{transform:translateY(-4px);border-color:rgba(232,181,74,.4)}
+  .item .pic{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;background:radial-gradient(circle,#3a1c10,#1c100b)}
+  .item .body{padding:15px 16px 17px;display:flex;flex-direction:column;flex:1}
+  .item h3{font-size:17px;font-weight:700}
+  .item .desc{color:var(--muted);font-size:13px;margin:5px 0 14px;flex:1}
+  .item .row{display:flex;align-items:center;justify-content:space-between}
+  .price{font-size:20px;font-weight:800;color:var(--gold)}
+  .add{background:var(--red);color:#fff;border:none;border-radius:24px;width:38px;height:38px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+  .add:hover{background:var(--red-d)}
+
+  /* features */
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+  .feat .em{font-size:36px}
+  .feat h3{font-size:18px;font-weight:700;margin:12px 0 6px}
+  .feat p{color:var(--muted);font-size:14px}
+
+  /* branches */
+  .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .branch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .branch h3{font-size:16px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:8px}
+  .branch p{color:var(--muted);font-size:14px;margin-top:8px}
+
+  /* footer */
+  footer{background:var(--bg2);border-top:1px solid var(--line);padding:42px 0 30px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .foot h4{font-size:15px;margin-bottom:12px;color:var(--gold)}
+  .foot a,.foot p{color:var(--muted);font-size:14px;display:block;margin-bottom:7px}
+  .foot a:hover{color:var(--cream)}
+  .copy{text-align:center;color:#6b4f43;font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:90vw;background:var(--bg2);border-left:1px solid var(--line);z-index:100;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:20px;font-weight:800}
+  .close{background:none;border:none;color:var(--muted);font-size:28px;cursor:pointer;line-height:1}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+  .empty{text-align:center;color:var(--muted);padding:50px 0}
+  .empty .em{font-size:50px;display:block;margin-bottom:12px;opacity:.5}
+  .ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ci .em{font-size:34px}
+  .ci .info{flex:1}
+  .ci .info b{font-size:15px}
+  .ci .info span{display:block;color:var(--gold);font-size:14px;font-weight:700;margin-top:2px}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty button{background:var(--card);border:1px solid var(--line);color:var(--cream);width:28px;height:28px;border-radius:8px;font-size:16px;cursor:pointer}
+  .qty span{min-width:18px;text-align:center;font-weight:700}
+  .drawer-foot{padding:20px;border-top:1px solid var(--line)}
+  .total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-bottom:16px}
+  .total b{color:var(--gold)}
+  .btn-order{width:100%;justify-content:center;background:var(--green);color:#fff}
+  .btn-order:hover{background:#1f9150}
+  .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .phone{display:none}
+    .hero h1{font-size:34px}
+    .hero p{font-size:16px}
+    .sec-head h2{font-size:27px}
+    .hero-stats{gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="em">🍕</span> PIZZA <b>CHICAGO</b></div>
+    <nav class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#branches">Адреса</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="phone" href="tel:+79285660909">+7 928 566-09-09</a>
+      <button class="cart-btn" onclick="openCart()">🛒 Корзина <span class="cart-count" id="cc">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">⭐ Рейтинг 4.8 в 2ГИС · работаем до 06:00</div>
+    <h1>Настоящая <span>чикагская пицца</span><br>с доставкой по Махачкале</h1>
+    <p>Свежее тесто каждый день, щедрая начинка и доставка за 40 минут. Закажи онлайн — заберём звонок на себя.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="scrollTo2('menu')">🍕 Выбрать пиццу</button>
+      <a class="btn btn-ghost" href="tel:+79285660909">📞 Позвонить</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>40 мин</b><span>средняя доставка</span></div>
+      <div class="stat"><b>4 точки</b><span>по городу</span></div>
+      <div class="stat"><b>700 ₽</b><span>любая пицца</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Меню</h2>
+      <p>Все пиццы — 30 см. Выбери и добавь в корзину</p>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="delivery" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Почему мы</h2></div>
+    <div class="feats">
+      <div class="feat"><div class="em">🛵</div><h3>Быстрая доставка</h3><p>Привезём горячую пиццу за 40 минут по всему городу</p></div>
+      <div class="feat"><div class="em">🔥</div><h3>Свежее тесто</h3><p>Готовим тесто каждый день, никакой заморозки</p></div>
+      <div class="feat"><div class="em">⏰</div><h3>Работаем допоздна</h3><p>Принимаем заказы с 11:30 до 06:00 утра</p></div>
+      <div class="feat"><div class="em">💳</div><h3>Удобная оплата</h3><p>Наличные, карта или перевод — как вам удобно</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="wrap">
+    <div class="sec-head"><h2>Наши адреса</h2><p>4 пиццерии в Махачкале</p></div>
+    <div class="branches">
+      <div class="branch"><h3>📍 Нурадилова, 93</h3><p>Советский район · главная точка<br>11:30 – 06:00</p></div>
+      <div class="branch"><h3>📍 Абубакарова, 18а</h3><p>Советский район<br>11:30 – 06:00</p></div>
+      <div class="branch"><h3>📍 Проспект Петра I, 14</h3><p>Ленинский район<br>11:30 – 06:00</p></div>
+      <div class="branch"><h3>📍 Гайдара Гаджиева, 22Б</h3><p>Кировский район<br>11:30 – 06:00</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="margin-bottom:10px"><span class="em">🍕</span> PIZZA <b>CHICAGO</b></div>
+      <p style="color:var(--muted);max-width:240px">Чикагская пицца с доставкой по Махачкале с 2018 года</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <a href="tel:+79285660909">+7 928 566-09-09</a>
+      <a href="https://wa.me/79285660909">WhatsApp</a>
+      <p>Ежедневно 11:30 – 06:00</p>
+    </div>
+    <div>
+      <h4>Меню</h4>
+      <a href="#menu">Пиццы</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#branches">Адреса</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 Pizza Chicago · Махачкала · демо-версия сайта</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Ваш заказ</h3>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total">Итого: <b id="total">0 ₽</b></div>
+    <button class="btn btn-order" onclick="order()">✅ Оформить через WhatsApp</button>
+    <div class="hint">Заявка придёт в WhatsApp — мы перезвоним для подтверждения</div>
+  </div>
+</div>
+
+<script>
+const MENU=[
+  {id:1,n:"Пепперони",d:"Острая колбаса пепперони, моцарелла, томатный соус",p:700,c:"Мясные",e:"🍕"},
+  {id:2,n:"4 сыра",d:"Моцарелла, пармезан, творожный и сливочный сыр",p:700,c:"Сырные",e:"🧀"},
+  {id:3,n:"Сицилия",d:"Острая: курица, халапеньо, томаты, моцарелла",p:700,c:"Острые",e:"🌶️"},
+  {id:4,n:"Барбекю",d:"Курица в соусе BBQ, лук, моцарелла",p:700,c:"Мясные",e:"🍗"},
+  {id:5,n:"Жульен",d:"Сливочный соус, грибы, курица, сыр",p:700,c:"Грибные",e:"🍄"},
+  {id:6,n:"Ассорти",d:"Мясное ассорти с грибами и моцареллой",p:700,c:"Мясные",e:"🥓"},
+  {id:7,n:"Цезарь",d:"Курица, салат, томаты черри, соус цезарь",p:700,c:"Курица",e:"🥗"},
+  {id:8,n:"Грибная",d:"Шампиньоны, моцарелла, сливочный соус",p:700,c:"Грибные",e:"🍄"},
+  {id:9,n:"Мясная",d:"Говяжий фарш, бекон, лук, моцарелла",p:700,c:"Мясные",e:"🥩"},
+  {id:10,n:"Куриная",d:"Сочная курица, томаты, моцарелла",p:700,c:"Курица",e:"🍗"},
+  {id:11,n:"Маргарита",d:"Томаты, моцарелла, базилик — классика",p:650,c:"Сырные",e:"🍅"},
+  {id:12,n:"Гавайская",d:"Курица, ананас, моцарелла",p:700,c:"Курица",e:"🍍"},
+];
+const cart={};
+let activeCat="Все";
+
+function cats(){
+  const all=["Все",...new Set(MENU.map(m=>m.c))];
+  document.getElementById('cats').innerHTML=all.map(c=>
+    `<button class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){activeCat=c;cats();render();}
+function render(){
+  const list=activeCat==="Все"?MENU:MENU.filter(m=>m.c===activeCat);
+  document.getElementById('grid').innerHTML=list.map(m=>`
+    <div class="item">
+      <div class="pic">${m.e}</div>
+      <div class="body">
+        <h3>${m.n}</h3>
+        <div class="desc">${m.d}</div>
+        <div class="row">
+          <span class="price">${m.p} ₽</span>
+          <button class="add" onclick="addToCart(${m.id})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();flash();}
+function flash(){const b=document.getElementById('cc');b.style.transform='scale(1.4)';setTimeout(()=>b.style.transform='scale(1)',150);}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart();}
+function updateCart(){
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cc').textContent=count;
+  const total=Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id==id).p*q,0);
+  document.getElementById('total').textContent=total+' ₽';
+  const body=document.getElementById('cartBody');
+  if(count===0){body.innerHTML='<div class="empty"><span class="em">🛒</span>Корзина пуста<br>Добавьте пиццу из меню</div>';return;}
+  body.innerHTML=Object.entries(cart).map(([id,q])=>{
+    const m=MENU.find(x=>x.id==id);
+    return `<div class="ci"><span class="em">${m.e}</span>
+      <div class="info"><b>${m.n}</b><span>${m.p*q} ₽</span></div>
+      <div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div>
+    </div>`;}).join('');
+}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function scrollTo2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function order(){
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  if(count===0){alert('Добавьте что-нибудь в корзину 🍕');return;}
+  let msg="Здравствуйте! Хочу заказать:%0A%0A";
+  let total=0;
+  Object.entries(cart).forEach(([id,q])=>{const m=MENU.find(x=>x.id==id);total+=m.p*q;msg+=`• ${m.n} × ${q} = ${m.p*q} ₽%0A`;});
+  msg+=`%0AИтого: ${total} ₽%0A%0AИмя: %0AАдрес: %0AТелефон: `;
+  window.open(`https://wa.me/79285660909?text=${msg}`,'_blank');
+}
+cats();render();updateCart();
+</script>
+</body>
+</html>
